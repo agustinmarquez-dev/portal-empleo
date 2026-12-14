@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trabajá con nosotros | GastroBA</title>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="ubicaciones.js" defer></script>
+  <script src="sofia.js" defer></script>
+  <script src="app.js?v=5" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <img class="corporate-logo" src="assets/img/gastroba-logo.png" alt="GastroBA" width="1920" height="681">
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <div class="portal-label">Portal de empleo</div>
+        <h1 id="page-title">Trabajá en<br>nuestros locales<span>.</span></h1>
+        <p id="intro-description">Postulate para trabajar en Sabores Express, Hamburguesas Extremas o Empanada Manía.</p>
+      </div>
+    <div class="brands">
+      <img src="assets/img/sabores-express-logo.png" alt="Sabores Express" width="48" height="48">
+      <img src="assets/img/hamburguesas-extremas-logo.png" alt="Hamburguesas Extremas" width="48" height="48">
+      <img src="assets/img/empanada-mania-logo.png" alt="Empanada Manía" width="48" height="48">
+    </div>
+    </section>
+    <section class="application" aria-labelledby="step-title">
+      <ol class="progress" aria-label="Pasos de postulación">
+        <li aria-current="step">Postulación</li>
+        <li>Aptitud y disponibilidad</li>
+      </ol>
+      <h2 id="step-title" tabindex="-1">¿Qué puesto te interesa?</h2>
+      <form id="application">
+        <fieldset id="search">
+          <legend class="sr-only">Datos de postulación</legend>
+          <fieldset class="positions">
+            <legend class="sr-only">Elegí un puesto</legend>
+            <div id="roles" class="roles"></div>
+            <label class="experience" id="experience-field" hidden>
+              <input type="checkbox" id="experience" disabled>
+              <span>Confirmo que tengo experiencia previa comprobable en gastronomía o fast food.</span>
+            </label>
+          </fieldset>
+          <fieldset class="location-group">
+            <legend>¿Dónde te gustaría trabajar?</legend>
+            <div class="location">
+              <label>Distrito o zona
+                <select id="district" required></select>
+              </label>
+              <label id="locality-field" hidden>Localidad
+                <select id="locality" disabled></select>
+              </label>
+              <label id="neighborhood-field" hidden>Barrio
+                <select id="neighborhood" disabled></select>
+              </label>
+              <label id="custom-place-field" hidden><span id="custom-place-label"></span>
+                <input id="custom-place" maxlength="100" disabled>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="contact-group">
+            <legend>¿Cómo te contactamos?</legend>
+            <div class="location">
+            <label>Nombre<input id="first-name" autocomplete="given-name" required maxlength="80"></label>
+            <label>Apellido<input id="last-name" autocomplete="family-name" required maxlength="80"></label>
+            <label>Teléfono<input id="phone" type="tel" autocomplete="tel" required maxlength="32" placeholder="Con código de área"></label>
+            <label>Correo electrónico<input id="email" type="email" autocomplete="email" required maxlength="254"></label>
+            </div>
+          </fieldset>
+          <button class="primary" type="submit">Postularme</button>
+        </fieldset>
+      </form>
+      <section id="receipt" hidden>
+        <p>En el portal final recibirías un correo en <strong id="recipient"></strong> para continuar cuando tengas tiempo.</p>
+        <button class="primary" id="show-email" type="button">Ver correo de prueba</button>
+      </section>
+      <section id="email-preview" hidden>
+        <p class="selection">Para: <strong id="email-to"></strong></p>
+        <p id="email-greeting"></p>
+        <p>Cuando tengas tiempo, seguí con SofIA. Te va a hacer preguntas según el puesto que elegiste.</p>
+        <button class="primary" id="resume" type="button">Continuar con SofIA</button>
+      </section>
+      <section id="followup" hidden>
+        <p id="selection" class="selection"></p>
+        <p class="hint">Conversación de prueba con respuestas predefinidas.</p>
+        <div id="sofia-log" class="sofia-log" role="log" aria-label="Conversación con SofIA" aria-live="polite"></div>
+        <fieldset id="sofia-actions" class="sofia-actions"></fieldset>
+      </section>
+      <section id="complete" hidden>
+        <p>Así termina la conversación de prueba. En el portal final, el equipo recibiría las respuestas para revisar la postulación.</p>
+        <button class="secondary" id="restart" type="button">Probar otra postulación</button>
+      </section>
+
+      <button class="secondary" id="local" type="button" hidden>Volver a Locales</button>
+    </section>
+      <details id="other-areas">
+        <summary>
+          <span class="area-summary-text">
+            <strong>Explorá otras áreas</strong>
+            <span>Producción, mantenimiento y logística</span>
+          </span>
+          <span class="area-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="area-reveal">
+          <div class="area-links">
+          <button type="button" data-area="production">Fábricas y producción</button>
+          <button type="button" data-area="maintenance">Mantenimiento</button>
+          <button type="button" data-area="logistics">Logística y choferes</button>
+          </div>
+        </div>
+      </details>
+  </main>
+  <footer>Demostración local · Usá datos ficticios</footer>
+</body>
+</html>
